@@ -1,6 +1,20 @@
 interval <- function(posterior) paste0("[", fmt(posterior$p_lo, "percent"), ", ", fmt(posterior$p_hi, "percent"), "]")
 points <- function(value) fmt(value, "points", signed = TRUE)
 
+# LaTeX cell text rendered for Markdown: math delimiters and escapes removed, the few symbols used spelled out.
+plain_text <- function(text) {
+  symbols <- c(
+    "\\\\delta\\^-" = "\u03b4\u207b", "\\\\delta\\^\\+" = "\u03b4\u207a", "\\\\delta_i" = "\u03b4\u1d62",
+    "\\\\beta" = "\u03b2", "\\\\to" = "\u2192",
+    "\\\\mathcal\\{N\\}" = "N", "\\\\sigma" = "\u03c3", "\\\\pm" = "\u00b1", "\\\\times" = "\u00d7",
+    "\\\\sim" = "~", "\\\\shortstack\\[r\\]\\{" = "", "\\\\\\\\" = " ", "\\\\%" = "%", "\\$" = "",
+    "\\^2" = "\u00b2", "\\{" = "", "\\}" = "", "--" = "\u2013"
+  )
+  for (pattern in names(symbols)) text <- gsub(pattern, symbols[[pattern]], text)
+  text
+}
+
+# Each table is written as LaTeX for the manuscript and as Markdown for the essay.
 write_table <- function(name, headings, rows, align, breaks = integer(), separator = "\\midrule") {
   body <- unlist(lapply(seq_len(nrow(rows)), function(index) {
     c(if (index %in% breaks) separator, paste0(paste(rows[index, ], collapse = " & "), " \\\\"))
@@ -10,6 +24,12 @@ write_table <- function(name, headings, rows, align, breaks = integer(), separat
     paste0(paste(headings, collapse = " & "), " \\\\"), "\\midrule", body,
     "\\bottomrule", "\\end{tabular}"
   ), file.path("tabs", paste0(name, ".tex")))
+  line <- function(cells) paste0("| ", paste(plain_text(cells), collapse = " | "), " |")
+  justify <- ifelse(strsplit(align, "")[[1]] == "r", "---:", ":---")
+  writeLines(c(
+    line(headings), paste0("| ", paste(justify, collapse = " | "), " |"),
+    sapply(seq_len(nrow(rows)), function(index) line(rows[index, ]))
+  ), file.path("tabs", paste0(name, ".md")))
 }
 
 write_tables <- function(analysis) {
@@ -498,8 +518,7 @@ write_readme_results <- function(values) {
     paste0(
       "Three of the survey's ", value("InterviewerCount"), " interviewers (", value("SuspectShare"), " of interviews) ",
       "recorded near-identical answer strings in most of their interviews. Their interviews, almost all with ",
-      "middle- and high-income respondents, make those respondents look warmer toward militant groups and produce the ",
-      "apparent movement in both directions that the published data show."
+      "middle- and high-income respondents, make those respondents look warmer toward militant groups."
     ), "",
     paste0(
       "- **Blair et al.'s central estimate does not hold up.** The gap between the poor's and the middle class's ",
@@ -516,14 +535,9 @@ write_readme_results <- function(values) {
     ),
     paste0(
       "- **Without the three interviewers,** the effect is ", value("PooledATE"), " (SE ",
-      value("PooledInterviewerSE"), "), the apparent movement out of the middle of the scale in both directions ",
-      "disappears, and the measurement model's share of favorable reactions moves from ", value("FullPrimaryShare"),
-      " to ", value("PrimaryShare"), ", within the uncertainty of either estimate."
-    ),
-    paste0(
-      "- **How many respondents react favorably is not identified by the data.** With a mean reaction near ",
-      "zero, the model's share follows from its assumption that reactions are normally distributed; a population ",
-      "in which no one reacts favorably fits as well."
+      value("PooledInterviewerSE"), "), and the apparent movement out of the middle of the scale in both ",
+      "directions disappears. An effect of ", value("PooledATEPoints"), " points on a 0–100 scale says little ",
+      "about how many respondents dislike the groups or how strongly; the essay works through what it can say."
     )
   )
   readme <- readLines("README.md", warn = FALSE)
@@ -531,6 +545,23 @@ write_readme_results <- function(values) {
   end <- which(readme == "<!-- END GENERATED RESULTS -->")
   stopifnot(length(start) == 1L, length(end) == 1L, start < end)
   writeLines(c(readme[seq_len(start)], "", lines, "", readme[end:length(readme)]), "README.md")
+}
+
+# The essay is a Markdown template whose {{Name}} placeholders are the manuscript's macros and whose
+# {{table:name}} placeholders are the Markdown tables; it is regenerated with the paper.
+write_essay <- function(values, template = "essays/low-regard.template.md", path = "essays/low-regard.md") {
+  text <- paste(readLines(template, warn = FALSE), collapse = "\n")
+  plain <- plain_text(values)
+  for (name in names(plain)) text <- gsub(paste0("{{", name, "}}"), plain[[name]], text, fixed = TRUE)
+  tables <- regmatches(text, gregexpr("\\{\\{table:[a-z_]+\\}\\}", text))[[1]]
+  for (placeholder in unique(tables)) {
+    name <- sub("^\\{\\{table:(.*)\\}\\}$", "\\1", placeholder)
+    table <- paste(readLines(file.path("tabs", paste0(name, ".md")), warn = FALSE), collapse = "\n")
+    text <- gsub(placeholder, table, text, fixed = TRUE)
+  }
+  unresolved <- regmatches(text, gregexpr("\\{\\{[^}]*\\}\\}", text))[[1]]
+  if (length(unresolved)) stop("Unresolved essay placeholders: ", paste(unresolved, collapse = ", "))
+  writeLines(text, path)
 }
 
 write_paper <- function(analysis) {
@@ -541,6 +572,7 @@ write_paper <- function(analysis) {
   values <- paper_numbers(analysis)
   writeLines(paste0("\\newcommand{\\", names(values), "}{", values, "}"), "tabs/numbers.tex")
   write_readme_results(values)
+  write_essay(values)
   print(analysis$summaries, row.names = FALSE)
   print(analysis$posteriors$clean, row.names = FALSE)
 }

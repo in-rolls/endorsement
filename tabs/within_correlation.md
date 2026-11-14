@@ -1,0 +1,8 @@
+| Policy pair | Control | Endorsed | Difference | 95% interval |
+| :--- | ---: | ---: | ---: | ---: |
+| Polio – FCR | 0.25 | 0.22 | -0.03 | [-0.09, +0.04] |
+| Polio – Durand | 0.19 | 0.21 | +0.02 | [-0.03, +0.08] |
+| Polio – Curriculum | 0.16 | 0.21 | +0.06 | [-0.01, +0.12] |
+| FCR – Durand | 0.55 | 0.50 | -0.05 | [-0.10, +0.01] |
+| FCR – Curriculum | 0.33 | 0.39 | +0.07 | [+0.01, +0.12] |
+| Durand – Curriculum | 0.33 | 0.37 | +0.03 | [-0.02, +0.08] |

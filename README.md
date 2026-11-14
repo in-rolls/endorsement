@@ -1,4 +1,4 @@
-# Which Pakistanis Hold Militant Groups in "Low Regard"?
+# Three Interviewers and the Poverty Gradient in Blair et al.'s Endorsement Experiment
 
 [![ci](https://github.com/finite-sample/endorsement/actions/workflows/ci.yml/badge.svg)](https://github.com/finite-sample/endorsement/actions/workflows/ci.yml)
 
@@ -6,24 +6,23 @@ Reanalysis of Blair, Fair, Malhotra, and Shapiro (2013), "Poverty and Support fo
 
 ## Findings
 
-Blair et al. conclude that poor Pakistanis dislike militant groups more than the middle class does, and read a small negative endorsement effect as evidence that Pakistanis hold the groups in low regard. In their data, respondents also appear to leave the middle of the scale in both directions under endorsement, as offsetting reactions would produce. All three features trace to three interviewers. Their published Tables 1–5 are rebuilt here from their replication files (`R/blair.R`) and recomputed without those interviewers.
+Blair et al. conclude that poor Pakistanis dislike militant groups more than the middle class does. That gap traces to three interviewers. Their published Tables 1–5 are rebuilt here from their replication files (`R/blair.R`) and recomputed without those interviewers. A companion essay, [Do Pakistanis Hold Militant Groups in "Low Regard"?](essays/low-regard.md), takes up their second reading of the data, that a small negative endorsement effect shows low regard for the groups.
 
 ![The survey's interviewers](figs/interviewers.png)
 
 <!-- BEGIN GENERATED RESULTS -->
 
-Three of the survey's 75 interviewers (5.7% of interviews) recorded near-identical answer strings in most of their interviews. Their interviews, almost all with middle- and high-income respondents, make those respondents look warmer toward militant groups and produce the apparent movement in both directions that the published data show.
+Three of the survey's 75 interviewers (5.7% of interviews) recorded near-identical answer strings in most of their interviews. Their interviews, almost all with middle- and high-income respondents, make those respondents look warmer toward militant groups.
 
 - **Blair et al.'s central estimate does not hold up.** The gap between the poor's and the middle class's reactions to an endorsement (their Table 2) moves from -0.018 (SE 0.010) to -0.008 (0.010) without the three interviewers, and is not distinguishable from zero in any of the four specifications of that table. The poor's reaction barely changes; the middle class's moves from -0.001 to -0.013. The urban-poor and violent-district contrasts shrink by 22% to 33%.
 - **With all interviews,** endorsements lower policy support by -0.013 on the 0–1 scale (interviewer-clustered SE 0.007).
-- **Without the three interviewers,** the effect is -0.021 (SE 0.005), the apparent movement out of the middle of the scale in both directions disappears, and the measurement model's share of favorable reactions moves from 43% to 38%, within the uncertainty of either estimate.
-- **How many respondents react favorably is not identified by the data.** With a mean reaction near zero, the model's share follows from its assumption that reactions are normally distributed; a population in which no one reacts favorably fits as well.
+- **Without the three interviewers,** the effect is -0.021 (SE 0.005), and the apparent movement out of the middle of the scale in both directions disappears. An effect of 2.1 points on a 0–100 scale says little about how many respondents dislike the groups or how strongly; the essay works through what it can say.
 
 <!-- END GENERATED RESULTS -->
 
 The analysis is unweighted and describes the survey sample, not national prevalence. Standard errors are clustered by interviewer, and bootstrap intervals resample interviewers.
 
-`exploration/reaction-models/` records attempts to estimate the share reacting favorably with Stan and mixed models, the assumptions each made, and why none produced a reportable number.
+`essays/low-regard.md` is generated from `essays/low-regard.template.md` with the same numbers as the paper. `exploration/reaction-models/` records attempts to estimate the share reacting favorably with Stan and mixed models, the assumptions each made, and why none produced a reportable number.
 
 ## Reproducing the Paper
 
@@ -35,7 +34,7 @@ make paper
 make check
 ```
 
-`make paper` regenerates tables, manuscript numbers, and the results block above, then compiles `ms/endorsement.pdf`. `make check` runs R lint and tests, checks that generated text is current, builds the PDF, and checks references. `make format` applies styler. `make ci-docker` runs the same checks in a standard Rocker image.
+`make paper` regenerates tables, manuscript numbers, the results block above, and the essay, then compiles `ms/endorsement.pdf`. `make check` runs R lint and tests, checks that generated text is current, builds the PDF, and checks references. `make format` applies styler. `make ci-docker` runs the same checks in a standard Rocker image.
 
 The committed posterior summaries let you rebuild the paper without rerunning MCMC. To refit both samples, run `make fit`; to refit one, run `Rscript scripts/run.R fit full` (or `clean`, which excludes interviewers 7, 37, and 71). Each fit runs three dispersed chains in parallel with 200,000 iterations, 20,000 burn-in iterations, and thinning by 40. Optional iteration settings follow the sample name as three integers. A fit takes about 20 minutes.
 
@@ -60,6 +59,7 @@ scripts/run.R  Single entry point: prepare, fit, summarize, analysis
 tests/         testthat checks for data coding, estimands, bounds, and model summaries
 data/          Committed inputs and posterior summaries; local draws are ignored
 ms/            LaTeX source, bibliography, and compiled paper
+essays/        Companion essay on the "low regard" reading, generated from its template
 tabs/          Generated tables and numerical macros
 figs/          Generated figures
 exploration/   Model attempts that did not produce a reportable estimate
@@ -73,7 +73,7 @@ Calculations live in `R/analysis.R`; `R/paper.R` formats their results. There is
 ## Citation
 
 ```
-Sood, Gaurav. (2026). Which Pakistanis Hold Militant Groups in "Low Regard"? Three Interviewers in Blair et al.'s Endorsement Experiment.
+Sood, Gaurav. (2026). Three Interviewers and the Poverty Gradient in Blair et al.'s Endorsement Experiment.
 https://github.com/finite-sample/endorsement
 ```
 

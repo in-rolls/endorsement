@@ -35,10 +35,11 @@ test:
 check: lint test
 	@set -eu; check_tmp=$$(mktemp -d); \
 	trap 'rm -rf "$$check_tmp"' EXIT; \
-	cp -R tabs "$$check_tmp/tabs"; cp README.md "$$check_tmp/README.md"; \
+	cp -R tabs "$$check_tmp/tabs"; cp README.md "$$check_tmp/README.md"; cp essays/low-regard.md "$$check_tmp/essay.md"; \
 	$(MAKE) analysis; \
 	diff -ru "$$check_tmp/tabs" tabs; \
-	diff -u "$$check_tmp/README.md" README.md
+	diff -u "$$check_tmp/README.md" README.md; \
+	diff -u "$$check_tmp/essay.md" essays/low-regard.md
 	$(MAKE) manuscript
 	$(MAKE) check-pdf
 
