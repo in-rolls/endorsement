@@ -1,6 +1,6 @@
 # Do Pakistanis Hold Militant Groups in "Low Regard"?
 
-*Gaurav Sood. A companion note to [Three Interviewers and the Poverty Gradient in Blair et al.'s Endorsement Experiment](../ms/endorsement.pdf). Every number is generated from the repository's code; the template is `essays/low-regard.template.md`.*
+*Gaurav Sood. A companion note to [Three Interviewers and the Poverty Gradient](../ms/endorsement.pdf), a reanalysis of Blair, Fair, Malhotra and Shapiro's (2013) Pakistan endorsement experiment. Every number is generated from the repository's code; the template is `essays/low-regard.template.md`.*
 
 Blair, Fair, Malhotra and Shapiro (2013) report that when a Pakistani policy was said to have a militant group's backing, stated support for it fell, and they read the small negative effect as evidence that Pakistanis hold the groups in low regard. The effect is small: 1.3 points on a 0–100 scale with all interviews, 2.1 without three interviewers whose interviews are near-copies of one another (the companion paper). This note asks what a small average effect can and cannot say about how a population regards the endorser. The answer is that it says little. An effect this size is consistent with mild dislike by a minority, with indifference, and with sizable groups who like and dislike the groups and nearly cancel. The data from this experiment do not settle which, and the standard measurement model's answer, that 38% react favorably, follows from the model's assumptions rather than from anything in the data that can be checked.
 

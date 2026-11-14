@@ -517,27 +517,30 @@ write_readme_results <- function(values) {
   lines <- c(
     paste0(
       "Three of the survey's ", value("InterviewerCount"), " interviewers (", value("SuspectShare"), " of interviews) ",
-      "recorded near-identical answer strings in most of their interviews. Their interviews, almost all with ",
-      "middle- and high-income respondents, make those respondents look warmer toward militant groups."
+      "recorded the same answers in interview after interview, slightly more supportive when a militant group ",
+      "endorsed the policy. Nearly all their respondents were middle or high income."
     ), "",
     paste0(
-      "- **Blair et al.'s central estimate does not hold up.** The gap between the poor's and the middle class's ",
+      "- **The poverty gradient does not survive them.** Blair et al.'s Tables 1–5 are rebuilt from their Stata ",
+      "code (`R/blair.R`) and recomputed without the three. The gap between the poor's and the middle class's ",
       "reactions to an endorsement (their Table 2) moves from ", value("BlairGapFull"), " (SE ",
       value("BlairGapFullSE"), ") to ", value("BlairGapWithout"), " (", value("BlairGapWithoutSE"),
-      ") without the three interviewers, and is not distinguishable from zero in any of the four specifications ",
-      "of that table. The poor's reaction barely changes; the middle class's moves from ", value("BlairMiddleFull"),
-      " to ", value("BlairMiddleWithout"), ". The urban-poor and violent-district contrasts shrink by ",
-      value("BlairOtherCutMin"), " to ", value("BlairOtherCutMax"), "."
+      ") and is indistinguishable from zero in all four of that table's specifications. The poor's reaction ",
+      "barely changes; the middle class's moves from ", value("BlairMiddleFull"), " to ", value("BlairMiddleWithout"),
+      ". The urban-poor and violent-district contrasts shrink by ", value("BlairOtherCutMin"), " to ",
+      value("BlairOtherCutMax"), "."
     ),
     paste0(
-      "- **With all interviews,** endorsements lower policy support by ", value("FullATE"), " on the 0–1 scale ",
-      "(interviewer-clustered SE ", value("FullSE"), ")."
+      "- **The average effect grows.** With all interviews, a militant endorsement lowers support by ",
+      value("FullATEPoints"), " points on a 0–100 scale (", value("FullATE"), " on the 0–1 scale, ",
+      "interviewer-clustered SE ", value("FullSE"), "); without the three, by ", value("PooledATEPoints"), " (",
+      value("PooledATE"), ", SE ", value("PooledInterviewerSE"), "). The apparent movement out of the middle of ",
+      "the scale in both directions disappears with them."
     ),
     paste0(
-      "- **Without the three interviewers,** the effect is ", value("PooledATE"), " (SE ",
-      value("PooledInterviewerSE"), "), and the apparent movement out of the middle of the scale in both ",
-      "directions disappears. An effect of ", value("PooledATEPoints"), " points on a 0–100 scale says little ",
-      "about how many respondents dislike the groups or how strongly; the essay works through what it can say."
+      "- **A ", value("PooledATEPoints"), "-point effect says little about regard.** It is consistent with mild ",
+      "dislike by a few, with indifference, and with a favorable minority offset by a larger unfavorable one. ",
+      "The essay works through what the data can and cannot say."
     )
   )
   readme <- readLines("README.md", warn = FALSE)

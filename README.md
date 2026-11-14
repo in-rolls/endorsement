@@ -1,28 +1,24 @@
-# Three Interviewers and the Poverty Gradient in Blair et al.'s Endorsement Experiment
+# Three Interviewers and the Poverty Gradient
 
 [![ci](https://github.com/finite-sample/endorsement/actions/workflows/ci.yml/badge.svg)](https://github.com/finite-sample/endorsement/actions/workflows/ci.yml)
 
-Reanalysis of Blair, Fair, Malhotra, and Shapiro (2013), "Poverty and Support for Militant Politics: Evidence from Pakistan." The manuscript, the data, and every number in between are in this repository. Read the [paper on gsood.com](https://gsood.com/research/papers/endorsement.pdf); the repository copy is [ms/endorsement.pdf](ms/endorsement.pdf).
+Blair, Fair, Malhotra, and Shapiro (2013) concluded from a 6,000-person endorsement experiment that poor Pakistanis dislike militant groups more than the middle class does. Three interviewers carry that result. This repository holds the [paper](ms/endorsement.pdf) (also on [gsood.com](https://gsood.com/research/papers/endorsement.pdf)), a companion essay, [Do Pakistanis Hold Militant Groups in "Low Regard"?](essays/low-regard.md), on their second reading of the data, and the code and data behind every number in both.
 
 ## Findings
 
-Blair et al. conclude that poor Pakistanis dislike militant groups more than the middle class does. That gap traces to three interviewers. Their published Tables 1–5 are rebuilt here from their replication files (`R/blair.R`) and recomputed without those interviewers. A companion essay, [Do Pakistanis Hold Militant Groups in "Low Regard"?](essays/low-regard.md), takes up their second reading of the data, that a small negative endorsement effect shows low regard for the groups.
-
-![The survey's interviewers](figs/interviewers.png)
-
 <!-- BEGIN GENERATED RESULTS -->
 
-Three of the survey's 75 interviewers (5.7% of interviews) recorded near-identical answer strings in most of their interviews. Their interviews, almost all with middle- and high-income respondents, make those respondents look warmer toward militant groups.
+Three of the survey's 75 interviewers (5.7% of interviews) recorded the same answers in interview after interview, slightly more supportive when a militant group endorsed the policy. Nearly all their respondents were middle or high income.
 
-- **Blair et al.'s central estimate does not hold up.** The gap between the poor's and the middle class's reactions to an endorsement (their Table 2) moves from -0.018 (SE 0.010) to -0.008 (0.010) without the three interviewers, and is not distinguishable from zero in any of the four specifications of that table. The poor's reaction barely changes; the middle class's moves from -0.001 to -0.013. The urban-poor and violent-district contrasts shrink by 22% to 33%.
-- **With all interviews,** endorsements lower policy support by -0.013 on the 0–1 scale (interviewer-clustered SE 0.007).
-- **Without the three interviewers,** the effect is -0.021 (SE 0.005), and the apparent movement out of the middle of the scale in both directions disappears. An effect of 2.1 points on a 0–100 scale says little about how many respondents dislike the groups or how strongly; the essay works through what it can say.
+- **The poverty gradient does not survive them.** Blair et al.'s Tables 1–5 are rebuilt from their Stata code (`R/blair.R`) and recomputed without the three. The gap between the poor's and the middle class's reactions to an endorsement (their Table 2) moves from -0.018 (SE 0.010) to -0.008 (0.010) and is indistinguishable from zero in all four of that table's specifications. The poor's reaction barely changes; the middle class's moves from -0.001 to -0.013. The urban-poor and violent-district contrasts shrink by 22% to 33%.
+- **The average effect grows.** With all interviews, a militant endorsement lowers support by 1.3 points on a 0–100 scale (-0.013 on the 0–1 scale, interviewer-clustered SE 0.007); without the three, by 2.1 (-0.021, SE 0.005). The apparent movement out of the middle of the scale in both directions disappears with them.
+- **A 2.1-point effect says little about regard.** It is consistent with mild dislike by a few, with indifference, and with a favorable minority offset by a larger unfavorable one. The essay works through what the data can and cannot say.
 
 <!-- END GENERATED RESULTS -->
 
-The analysis is unweighted and describes the survey sample, not national prevalence. Standard errors are clustered by interviewer, and bootstrap intervals resample interviewers.
+![The survey's interviewers](figs/interviewers.png)
 
-`essays/low-regard.md` is generated from `essays/low-regard.template.md` with the same numbers as the paper. `exploration/reaction-models/` records attempts to estimate the share reacting favorably with Stan and mixed models, the assumptions each made, and why none produced a reportable number.
+Section 5 of the paper uses Blair et al.'s weights, sample, and survey design. Everything else is unweighted and describes the survey sample, with standard errors clustered by interviewer and bootstrap intervals that resample interviewers.
 
 ## Reproducing the Paper
 
@@ -34,17 +30,15 @@ make paper
 make check
 ```
 
-`make paper` regenerates tables, manuscript numbers, the results block above, and the essay, then compiles `ms/endorsement.pdf`. `make check` runs R lint and tests, checks that generated text is current, builds the PDF, and checks references. `make format` applies styler. `make ci-docker` runs the same checks in a standard Rocker image.
+`make paper` regenerates the tables, the manuscript's numbers, the results block above, and the essay, then compiles `ms/endorsement.pdf`. `make check` runs lint and tests, confirms that generated text is current, builds the PDF, and checks its references. `make format` applies styler. `make ci-docker` runs the same checks in a standard Rocker image.
 
-The committed posterior summaries let you rebuild the paper without rerunning MCMC. To refit both samples, run `make fit`; to refit one, run `Rscript scripts/run.R fit full` (or `clean`, which excludes interviewers 7, 37, and 71). Each fit runs three dispersed chains in parallel with 200,000 iterations, 20,000 burn-in iterations, and thinning by 40. Optional iteration settings follow the sample name as three integers. A fit takes about 20 minutes.
-
-Fits write ignored draws to `data/endorse_fits_<spec>.rds` and committed summaries to `data/endorse_<spec>.csv`. `make summarize` rebuilds summaries from saved draws without fitting; then run `make paper` to refresh the paper. Diagnostics include Gelman–Rubin statistics and effective sample sizes.
+The essay's measurement-model estimates come from committed posterior summaries, so rebuilding the paper does not rerun MCMC. `make fit` refits both samples; `Rscript scripts/run.R fit full` (or `clean`, which excludes interviewers 7, 37, and 71) refits one. A fit runs three dispersed chains in parallel for 200,000 iterations, discards 20,000, thins by 40, and takes about 20 minutes; optional iteration settings follow the sample name as three integers. Draws go to the ignored `data/endorse_fits_<spec>.rds`, summaries to the committed `data/endorse_<spec>.csv`. `make summarize` rebuilds summaries from saved draws without fitting.
 
 ## Data
 
-`data/pakistan_endorsement.csv` is built from Blair et al.'s replication file, `data/dataverse/fms09-data-weighted-20june.dta`, which records each respondent's interviewer and district. `make prepare` regenerates it: it keeps respondents with one substantive answer to each policy and a recorded interviewer, and reverses the survey's scale so that 5 is the most support. The [endorse](https://CRAN.R-project.org/package=endorse) package's `pakistan` dataset is a version of the same data without interviewer identifiers; a test checks that its respondents are in this file or lack a recorded interviewer.
+`data/pakistan_endorsement.csv` is built from Blair et al.'s replication file, `data/dataverse/fms09-data-weighted-20june.dta`, which records each respondent's interviewer and district. `make prepare` regenerates it: it keeps respondents with one substantive answer to each policy and a recorded interviewer, and reverses the survey's scale so that 5 is the most support. The [endorse](https://CRAN.R-project.org/package=endorse) package's `pakistan` dataset is the same data without interviewer identifiers; a test checks that its respondents are in this file or lack a recorded interviewer.
 
-Endorser codes, confirmed against Blair et al.'s Table 1: a = control, b = Kashmiri tanzeems, c = Afghan Taliban, d = al-Qa'ida, e = sectarian tanzeems. `data/dataverse/` preserves the original replication materials, including third-party R and Stata code.
+Endorser codes, confirmed against Blair et al.'s Table 1: a = control, b = Kashmiri tanzeems, c = Afghan Taliban, d = al-Qa'ida, e = sectarian tanzeems. `data/dataverse/` preserves the original replication materials, including their Stata code and third-party R code.
 
 ## Repository Layout
 
@@ -54,13 +48,13 @@ R/
   analysis.R   Interviewer screen, effects, within-respondent patterns, simulated worlds, and bounds
   blair.R      Blair et al.'s Tables 1-5 rebuilt from their Stata code, with and without the three interviewers
   model.R      Three-chain measurement-model fitting and posterior summaries
-  paper.R      Tables, the interviewer figure, numerical macros, and README results
+  paper.R      Tables, figures, numerical macros, the README results, and the essay
 scripts/run.R  Single entry point: prepare, fit, summarize, analysis
-tests/         testthat checks for data coding, estimands, bounds, and model summaries
+tests/         testthat checks for data coding, estimands, bounds, model summaries, and the Blair reproduction
 data/          Committed inputs and posterior summaries; local draws are ignored
 ms/            LaTeX source, bibliography, and compiled paper
-essays/        Companion essay on the "low regard" reading, generated from its template
-tabs/          Generated tables and numerical macros
+essays/        The essay and the template it is generated from
+tabs/          Generated tables (LaTeX and Markdown) and numerical macros
 figs/          Generated figures
 exploration/   Model attempts that did not produce a reportable estimate
 DESCRIPTION    Direct R dependencies
@@ -68,15 +62,15 @@ renv.lock      Pinned R package versions
 Makefile       Build order and checks
 ```
 
-Calculations live in `R/analysis.R`; `R/paper.R` formats their results. There is one writer for each output.
+Calculations live in `R/analysis.R` and `R/blair.R`; `R/paper.R` formats their results. There is one writer for each output.
 
 ## Citation
 
 ```
-Sood, Gaurav. (2026). Three Interviewers and the Poverty Gradient in Blair et al.'s Endorsement Experiment.
+Sood, Gaurav. (2026). Three Interviewers and the Poverty Gradient.
 https://github.com/finite-sample/endorsement
 ```
 
 ## License
 
-Code and manuscript are MIT-licensed (see [LICENSE](LICENSE)). The files under `data/dataverse/` are Blair et al.'s replication materials, redistributed for reference under their original terms; `data/pakistan_endorsement.csv` is derived from them.
+Code, manuscript, and essay are MIT-licensed (see [LICENSE](LICENSE)). The files under `data/dataverse/` are Blair et al.'s replication materials, redistributed for reference under their original terms; `data/pakistan_endorsement.csv` is derived from them.
