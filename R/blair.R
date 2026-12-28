@@ -83,8 +83,8 @@ blair_sample <- function(directory = "data/dataverse") {
     sample[[paste0("support_", index)]] <- group_outcome[, index]
     sample[[paste0("weight_", index)]] <- group_weight[, index]
   }
-  # Low and high income: below the 20th and above the 80th weighted percentile of monthly cash earnings
-  # within province and urban/rural.
+  # Low and high income: at or below the weighted 20th percentile and above the weighted 80th percentile
+  # of monthly cash earnings within province and urban/rural.
   sample$low <- sample$high <- ifelse(is.na(sample$earnings), NA_integer_, 0L)
   for (urban in 0:1) {
     for (province in 1:4) {

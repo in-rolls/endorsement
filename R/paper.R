@@ -355,7 +355,7 @@ paper_numbers <- function(analysis) {
     QuestionnaireItems = as.character(matches$items),
     MatchMedian = fmt(matches$median, "percent"), MatchEightyFive = fmt(matches$at_85, "percent"),
     MatchNinety = fmt(matches$at_90, "percent"),
-    MatchTwins = fmt(matches$twins, "respondents"), DuplicatePairs = as.character(sum(matches$duplicates$pairs)),
+    MatchTwins = fmt(matches$twins, "respondents"), DuplicatePairs = as.character(matches$exact_pairs),
     DuplicatingInterviewers = as.character(nrow(matches$duplicates)),
     TopDuplicators = paste(head(matches$duplicates$interviewer[order(-matches$duplicates$pairs)], 3), collapse = ", "),
     TopDuplicatorPairs = paste(head(sort(matches$duplicates$pairs, decreasing = TRUE), 3), collapse = ", "),
