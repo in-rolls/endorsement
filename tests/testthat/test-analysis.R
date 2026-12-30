@@ -82,7 +82,8 @@ test_that("headline estimates exclude the three interviewers and match recorded 
   expect_lt(max(others$modal), min(switch$modal[switch$suspect]))
   expect_lt(max(analysis$blocks$log10_p), -10)
   expect_equal(analysis$matches$items, 92L)
-  expect_equal(sum(analysis$matches$duplicates$pairs), 79L)
+  expect_equal(analysis$matches$exact_pairs, 79L)
+  expect_equal(sum(analysis$matches$duplicates$pairs), 78L)
 })
 
 test_that("clustered standard errors reduce to respondent clustering and grow with shared cluster shocks", {
@@ -209,4 +210,24 @@ test_that("the reshuffled Q rejects an interviewer-specific effect and not a com
   planted <- reshape_responses(fill_survey(toy_survey(6, effect = c(-1, -1, 2, -1, -1, -1))))
   expect_gt(heterogeneity_permutation(common, 1:6, permutations = 499L)[["p"]], 0.05)
   expect_lt(heterogeneity_permutation(planted, 1:6, permutations = 499L)[["p"]], 0.01)
+})
+
+test_that("only pairs with a shared interviewer count toward interviewer exclusions", {
+  survey <- data.frame(
+    respondent = 1:4, point = 1L, interviewer = c(1, 2, 2, 3),
+    first = c(0, 1, 1, 1), second = c(0, 1, 1, 1)
+  )
+  for (rows in list(1:4, 4:1)) {
+    matches <- village_matches(survey[rows, ])
+    expect_equal(matches$twins, 0.75)
+    expect_equal(matches$exact_pairs, 3L)
+    expect_equal(matches$duplicates, data.frame(interviewer = 2, pairs = 1L))
+  }
+})
+
+test_that("a cross-interviewer match alone excludes nobody", {
+  survey <- data.frame(respondent = 1:2, point = 1L, interviewer = 1:2, first = 1L, second = 0L)
+  matches <- village_matches(survey)
+  expect_equal(matches$exact_pairs, 1L)
+  expect_identical(matches$duplicates, data.frame(interviewer = integer(), pairs = integer()))
 })

@@ -76,3 +76,23 @@ test_that("the reanalysis pairs each quantity with its value without the three i
   expect_gt(three[["not_low"]], 0.95)
   expect_equal(three[["not_low"]], three[["middle"]] + three[["high"]])
 })
+
+test_that("the paper reports weighted income shares before response exclusions", {
+  raw <- foreign::read.dta(file.path(root, "data", "dataverse", "fms09-data-weighted-20june.dta"),
+    convert.factors = FALSE
+  )
+  known <- raw[!is.na(raw$d13) & !raw$d13 %in% c(98, 99), ]
+  cells <- split(known, interaction(known$d23, known$d25))
+  shares <- vapply(cells, function(cell) {
+    earnings <- cell$d13
+    w <- cell$wtpru
+    cuts <- vapply(c(0.2, 0.8), function(p) stata_percentile(earnings, w, p), numeric(1))
+    c(weighted.mean(earnings <= cuts[1], w), weighted.mean(earnings > cuts[2], w))
+  }, numeric(2))
+  expect_length(cells, 8L)
+  paper <- readLines(file.path(root, "ms", "endorsement.tex"))
+  for (group in 1:2) {
+    limits <- paste(sprintf("%.2f\\%%", 100 * range(shares[group, ])), collapse = "--")
+    expect_true(any(grepl(limits, paper, fixed = TRUE)), info = limits)
+  }
+})

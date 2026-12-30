@@ -1,8 +1,8 @@
 # Three Interviewers and the Poverty Gradient
 
-[![ci](https://github.com/finite-sample/endorsement/actions/workflows/ci.yml/badge.svg)](https://github.com/finite-sample/endorsement/actions/workflows/ci.yml)
+[![ci](https://github.com/in-rolls/endorsement/actions/workflows/ci.yml/badge.svg)](https://github.com/in-rolls/endorsement/actions/workflows/ci.yml)
 
-Blair, Fair, Malhotra, and Shapiro (2013) concluded from a 6,000-person endorsement experiment that poor Pakistanis dislike militant groups more than the middle class does. Three interviewers carry that result. This repository holds the [paper](ms/endorsement.pdf) (also on [gsood.com](https://gsood.com/research/papers/endorsement.pdf)), a companion essay, [Do Pakistanis Hold Militant Groups in "Low Regard"?](essays/low-regard.md), on their second reading of the data, and the code and data behind every number in both.
+Blair, Fair, Malhotra, and Shapiro (2013) concluded from a 6,000-person endorsement experiment that poor Pakistanis dislike militant groups more than the middle class does. That difference is smaller and less certain without the interviews of three interviewers. I could see this only because the authors shared complete data and code, including interviewer identifiers. This repository holds the [paper](ms/endorsement.pdf) (also on [gsood.com](https://gsood.com/research/papers/endorsement.pdf)), a companion essay, [Do Pakistanis Hold Militant Groups in "Low Regard"?](essays/low-regard.md), on their second reading of the data, and the code and data behind every number in both.
 
 ## Findings
 
@@ -10,9 +10,9 @@ Blair, Fair, Malhotra, and Shapiro (2013) concluded from a 6,000-person endorsem
 
 Three of the survey's 75 interviewers (5.7% of interviews) recorded the same answers in interview after interview, slightly more supportive when a militant group endorsed the policy. Nearly all their respondents were middle or high income.
 
-- **The poverty gradient does not survive them.** Blair et al.'s Tables 1–5 are rebuilt from their Stata code (`R/blair.R`) and recomputed without the three. The gap between the poor's and the middle class's reactions to an endorsement (their Table 2) moves from -0.018 (SE 0.010) to -0.008 (0.010) and is indistinguishable from zero in all four of that table's specifications. The poor's reaction barely changes; the middle class's moves from -0.001 to -0.013. The urban-poor and violent-district contrasts shrink by 22% to 33%.
-- **The average effect grows.** With all interviews, a militant endorsement lowers support by 1.3 points on a 0–100 scale (-0.013 on the 0–1 scale, interviewer-clustered SE 0.007); without the three, by 2.1 (-0.021, SE 0.005). The apparent movement out of the middle of the scale in both directions disappears with them.
-- **A 2.1-point effect says little about regard.** It is consistent with mild dislike by a few, with indifference, and with a favorable minority offset by a larger unfavorable one. The essay works through what the data can and cannot say.
+- **The poverty gradient is smaller and less certain without them.** Blair et al.'s Tables 1–5 are rebuilt from their Stata code (`R/blair.R`) and recomputed without the three. The gap between the poor's and the middle class's reactions to an endorsement (their Table 2) moves from -0.018 (SE 0.010) to -0.008 (0.010) and keeps its sign in all four of that table's specifications. In each, the 95% interval covers both zero and the published value, so the remaining data are consistent with no gap and with the gap they report. The poor's reaction barely changes; the middle class's moves from -0.001 to -0.013. The urban-poor and violent-district contrasts shrink by 22% to 33%.
+- **The average effect, which they also report, grows.** With all interviews, a militant endorsement lowers support by 1.3 points on a 0–100 scale (-0.013 on the 0–1 scale, interviewer-clustered SE 0.007); without the three, by 2.1 (-0.021, SE 0.005). The apparent movement out of the middle of the scale in both directions disappears with them.
+- **A 2.1-point average can mean several things.** It is consistent with mild dislike by a few, with indifference, and with a favorable minority offset by a larger unfavorable one. The essay works through what the data can and cannot say.
 
 <!-- END GENERATED RESULTS -->
 
@@ -68,7 +68,7 @@ Calculations live in `R/analysis.R` and `R/blair.R`; `R/paper.R` formats their r
 
 ```
 Sood, Gaurav. (2026). Three Interviewers and the Poverty Gradient.
-https://github.com/finite-sample/endorsement
+https://github.com/in-rolls/endorsement
 ```
 
 ## License

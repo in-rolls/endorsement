@@ -226,7 +226,7 @@ write_interviewer_figure <- function(screen, path = "figs/interviewers.pdf") {
 write_switch_figure <- function(switch, path = "figs/arm_switch.pdf") {
   accent <- "#c2410c"
   muted <- "#8a8984"
-  # Each interviewer is centred on their own median reshuffled share, because small interviewers have high
+  # Each interviewer is centered on their own median reshuffled share, because small interviewers have high
   # shares by chance and would otherwise dominate the picture.
   switch$excess <- 100 * (switch$distance - switch$middle)
   switch$order <- rank(switch$excess, ties.method = "first")
@@ -375,7 +375,7 @@ paper_numbers <- function(analysis) {
     QuestionnaireItems = as.character(matches$items),
     MatchMedian = fmt(matches$median, "percent"), MatchEightyFive = fmt(matches$at_85, "percent"),
     MatchNinety = fmt(matches$at_90, "percent"),
-    MatchTwins = fmt(matches$twins, "respondents"), DuplicatePairs = as.character(sum(matches$duplicates$pairs)),
+    MatchTwins = fmt(matches$twins, "respondents"), DuplicatePairs = as.character(matches$exact_pairs),
     DuplicatingInterviewers = as.character(nrow(matches$duplicates)),
     TopDuplicators = paste(head(matches$duplicates$interviewer[order(-matches$duplicates$pairs)], 3), collapse = ", "),
     TopDuplicatorPairs = paste(head(sort(matches$duplicates$pairs, decreasing = TRUE), 3), collapse = ", "),
@@ -521,24 +521,28 @@ write_readme_results <- function(values) {
       "endorsed the policy. Nearly all their respondents were middle or high income."
     ), "",
     paste0(
-      "- **The poverty gradient does not survive them.** Blair et al.'s Tables 1–5 are rebuilt from their Stata ",
-      "code (`R/blair.R`) and recomputed without the three. The gap between the poor's and the middle class's ",
+      "- **The poverty gradient is smaller and less certain without them.** Blair et al.'s Tables 1–5 are ",
+      "rebuilt from their Stata code (`R/blair.R`) and recomputed without the three. The gap between ",
+      "the poor's and the middle class's ",
       "reactions to an endorsement (their Table 2) moves from ", value("BlairGapFull"), " (SE ",
       value("BlairGapFullSE"), ") to ", value("BlairGapWithout"), " (", value("BlairGapWithoutSE"),
-      ") and is indistinguishable from zero in all four of that table's specifications. The poor's reaction ",
-      "barely changes; the middle class's moves from ", value("BlairMiddleFull"), " to ", value("BlairMiddleWithout"),
+      ") and keeps its sign in all four of that table's specifications. In each, the 95% interval covers ",
+      "both zero and the published value, so the remaining data are consistent with no gap and with the gap they ",
+      "report. The poor's reaction barely changes; the middle class's moves from ",
+      value("BlairMiddleFull"), " to ", value("BlairMiddleWithout"),
       ". The urban-poor and violent-district contrasts shrink by ", value("BlairOtherCutMin"), " to ",
       value("BlairOtherCutMax"), "."
     ),
     paste0(
-      "- **The average effect grows.** With all interviews, a militant endorsement lowers support by ",
+      "- **The average effect, which they also report, grows.** With all interviews, a militant endorsement lowers ",
+      "support by ",
       value("FullATEPoints"), " points on a 0–100 scale (", value("FullATE"), " on the 0–1 scale, ",
       "interviewer-clustered SE ", value("FullSE"), "); without the three, by ", value("PooledATEPoints"), " (",
       value("PooledATE"), ", SE ", value("PooledInterviewerSE"), "). The apparent movement out of the middle of ",
       "the scale in both directions disappears with them."
     ),
     paste0(
-      "- **A ", value("PooledATEPoints"), "-point effect says little about regard.** It is consistent with mild ",
+      "- **A ", value("PooledATEPoints"), "-point average can mean several things.** It is consistent with mild ",
       "dislike by a few, with indifference, and with a favorable minority offset by a larger unfavorable one. ",
       "The essay works through what the data can and cannot say."
     )
