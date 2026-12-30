@@ -1,0 +1,6 @@
+source("R/setup.R", chdir = TRUE)
+analysis <- analyze_responses(read_responses(), read_posteriors())
+dir.create(dirname(analysis_file), showWarnings = FALSE)
+saveRDS(analysis, analysis_file)
+print(analysis$summaries, row.names = FALSE)
+print(analysis$posteriors$clean, row.names = FALSE)

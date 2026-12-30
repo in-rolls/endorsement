@@ -1,11 +1,19 @@
+draws_file <- function(spec) file.path("data", paste0("endorse_fits_", spec, ".rds"))
+posterior_file <- function(spec) file.path("data", paste0("endorse_", spec, ".csv"))
+
+# The sample named in a script's first argument, or both.
+chosen_specifications <- function(arguments) {
+  if (length(arguments)) match.arg(arguments[1], specifications) else specifications
+}
+
 model_sample <- function(respondents, spec) {
-  stopifnot(spec %in% names(specifications))
-  if (spec == "clean") respondents[!respondents$interviewer %in% suspect_interviewers, ] else respondents
+  stopifnot(spec %in% specifications)
+  if (spec == "clean") without_suspects(respondents) else respondents
 }
 
 fit_model <- function(respondents, spec, iterations = 200000L, burn = 20000L, thin = 40L, cores = 3L) {
   stopifnot(
-    spec %in% names(specifications), iterations > burn, burn >= 0, thin >= 1,
+    spec %in% specifications, iterations > burn, burn >= 0, thin >= 1,
     all(c(iterations, burn, thin) %% 1 == 0), (iterations - burn) %% thin == 0
   )
   respondents <- model_sample(respondents, spec)
@@ -25,7 +33,7 @@ fit_model <- function(respondents, spec, iterations = 200000L, burn = 20000L, th
 }
 
 summarize_fits <- function(fits, spec) {
-  stopifnot(spec %in% names(specifications), length(fits) == 3L)
+  stopifnot(spec %in% specifications, length(fits) == 3L)
   lambda_chains <- coda::mcmc.list(lapply(fits, function(fit) fit$lambda))
   omega_chains <- coda::mcmc.list(lapply(fits, function(fit) fit$omega2))
   rhat_lambda <- coda::gelman.diag(lambda_chains, multivariate = FALSE)$psrf[, 1]

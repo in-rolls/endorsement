@@ -2,8 +2,6 @@
 \newcommand{\SampleSize}{5,166}
 \newcommand{\InterviewerCount}{75}
 \newcommand{\CleanInterviewerCount}{72}
-\newcommand{\UnflaggedSampleSize}{3,728}
-\newcommand{\UnflaggedInterviewerCount}{59}
 \newcommand{\FlaggedCount}{16}
 \newcommand{\MedianInterviews}{52}
 \newcommand{\MinInterviews}{6}
@@ -12,82 +10,18 @@
 \newcommand{\SuspectShare}{5.7\%}
 \newcommand{\SuspectControl}{187}
 \newcommand{\SuspectEndorsed}{125}
-\newcommand{\SuspectPatternControl}{121}
-\newcommand{\SuspectPatternEndorsed}{73}
 \newcommand{\SuspectBalanceP}{0.001}
+\newcommand{\SuspectVolumeRanks}{12, 19, 37}
 \newcommand{\MidpointCountControl}{291}
 \newcommand{\MidpointCountSuspect}{122}
 \newcommand{\MidpointCountEndorsed}{187}
 \newcommand{\MidpointCountEndorsedSuspect}{8}
-\newcommand{\SuspectTopShareMin}{35\%}
-\newcommand{\SuspectTopShareMax}{65\%}
-\newcommand{\SuspectExpectedMax}{21\%}
-\newcommand{\FullATE}{-0.013}
-\newcommand{\FullATEPoints}{1.3}
-\newcommand{\FullSE}{0.007}
-\newcommand{\PooledATE}{-0.021}
-\newcommand{\PooledATEPoints}{2.1}
-\newcommand{\PooledSE}{0.005}
-\newcommand{\PooledInterviewerSE}{0.005}
-\newcommand{\UnflaggedATE}{-0.028}
-\newcommand{\FullMidpointChange}{$-3.5$ [$-8.8$, $+0.7$]}
-\newcommand{\FullAboveChange}{$+2.7$ [$+0.2$, $+5.6$]}
-\newcommand{\CleanMidpointChange}{$+0.5$ [$-1.1$, $+1.8$]}
-\newcommand{\CleanAboveChange}{$+0.5$ [$-0.7$, $+1.9$]}
-\newcommand{\FullMidpointDrop}{3.5}
-\newcommand{\FullCorrelationsRising}{5}
-\newcommand{\BaselineMean}{0.746}
-\newcommand{\TreatmentMean}{0.726}
-\newcommand{\ControlCount}{10,364}
-\newcommand{\TreatmentCount}{10,300}
-\newcommand{\PrimaryShare}{38\%}
-\newcommand{\PrimaryInterval}{29\%--45\%}
-\newcommand{\FullPrimaryShare}{43\%}
-\newcommand{\FullPrimaryInterval}{31\%--52\%}
-\newcommand{\MaxMeanReaction}{0.16}
-\newcommand{\AfghanShare}{27\%}
-\newcommand{\AfghanInterval}{4\%--41\%}
-\newcommand{\MaxRhat}{1.04}
-\newcommand{\MinESS}{1,389}
-\newcommand{\SmallSymmetricShare}{15\%}
-\newcommand{\ExtremeShare}{98\%}
-\newcommand{\CeilingShare}{41\%}
-\newcommand{\DiscreteOneShare}{57\%}
-\newcommand{\LowerBound}{0\%}
-\newcommand{\UpperBound}{59\%}
-\newcommand{\RepeatedCount}{94}
-\newcommand{\AnomalyCount}{128}
-\newcommand{\CleanATE}{-0.021}
-\newcommand{\HeterogeneityStat}{118.0}
-\newcommand{\HeterogeneityDF}{59}
-\newcommand{\HeterogeneityChiP}{<0.001}
-\newcommand{\HeterogeneityTested}{60}
-\newcommand{\HeterogeneityP}{<0.001}
-\newcommand{\HeterogeneityPermutations}{19,999}
-\newcommand{\HeterogeneityStatClean}{52.6}
-\newcommand{\HeterogeneityDFClean}{56}
-\newcommand{\HeterogeneityPClean}{=0.753}
-\newcommand{\MixedRespondents}{35}
-\newcommand{\HeterogeneityStatMixed}{93.1}
-\newcommand{\HeterogeneityPMixed}{=0.020}
-\newcommand{\SuspectSEMixedRatio}{37.1\%}
-\newcommand{\ZeroVarianceCount}{2}
-\newcommand{\SuspectVolumeRanks}{12, 19, 37}
-\newcommand{\SuspectZRanks}{1, 2, 3}
-\newcommand{\SuspectShiftRanks}{1, 3, 7}
-\newcommand{\SuspectEffectMin}{$+3.7$}
-\newcommand{\SuspectEffectMax}{$+8.2$}
-\newcommand{\QuestionnaireItems}{92}
-\newcommand{\MatchMedian}{79\%}
-\newcommand{\MatchEightyFive}{31\%}
-\newcommand{\MatchNinety}{17\%}
-\newcommand{\MatchTwins}{1.8\%}
-\newcommand{\DuplicatePairs}{79}
-\newcommand{\DuplicatingInterviewers}{13}
-\newcommand{\TopDuplicators}{45, 36, 55}
-\newcommand{\TopDuplicatorPairs}{21, 18, 10}
-\newcommand{\UnduplicatedATE}{-0.023}
-\newcommand{\UnduplicatedSampleSize}{3,861}
+\newcommand{\OtherBlockMax}{2\%}
+\newcommand{\OtherBlockEndorsedMax}{15\%}
+\newcommand{\SuspectBlockMin}{58\%}
+\newcommand{\SuspectBlockMax}{94\%}
+\newcommand{\SuspectBlockEndorsedMin}{55\%}
+\newcommand{\SuspectBlockEndorsedMax}{65\%}
 \newcommand{\BlockNearbyInterviews}{446}
 \newcommand{\BlockNearbyMatches}{none}
 \newcommand{\BlockSurveyRate}{0.1\%}
@@ -101,23 +35,87 @@
 \newcommand{\SwitchOthersModalMax}{8\%}
 \newcommand{\SwitchSuspectModalMin}{35\%}
 \newcommand{\SwitchOtherShare}{17\%}
+\newcommand{\FullATE}{-0.013}
+\newcommand{\FullATEPoints}{1.3}
+\newcommand{\FullSE}{0.007}
+\newcommand{\PooledATE}{-0.021}
+\newcommand{\PooledATEPoints}{2.1}
+\newcommand{\PooledInterviewerSE}{0.005}
+\newcommand{\UnflaggedATE}{-0.028}
+\newcommand{\UnduplicatedATE}{-0.023}
+\newcommand{\FullMidpointChange}{$-3.5$ [$-8.8$, $+0.7$]}
+\newcommand{\FullMidpointDrop}{3.5}
+\newcommand{\BaselineMean}{0.746}
+\newcommand{\HeterogeneityStat}{118.0}
+\newcommand{\HeterogeneityDF}{59}
+\newcommand{\HeterogeneityChiP}{<0.001}
+\newcommand{\HeterogeneityTested}{60}
+\newcommand{\HeterogeneityP}{<0.001}
+\newcommand{\HeterogeneityPermutations}{19,999}
+\newcommand{\HeterogeneityStatClean}{52.6}
+\newcommand{\HeterogeneityPClean}{=0.753}
+\newcommand{\MixedRespondents}{35}
+\newcommand{\HeterogeneityStatMixed}{93.1}
+\newcommand{\HeterogeneityPMixed}{=0.020}
+\newcommand{\SuspectSEMixedRatio}{37.1\%}
+\newcommand{\ZeroVarianceCount}{2}
+\newcommand{\SuspectZRanks}{1, 2, 3}
+\newcommand{\SuspectShiftRanks}{1, 3, 7}
+\newcommand{\SuspectEffectMin}{$+3.7$}
+\newcommand{\SuspectEffectMax}{$+8.2$}
+\newcommand{\QuestionnaireItems}{92}
+\newcommand{\MatchMedian}{79\%}
+\newcommand{\MatchEightyFive}{31\%}
+\newcommand{\MatchNinety}{17\%}
+\newcommand{\MatchTwins}{1.8\%}
+\newcommand{\DuplicatePairs}{79}
+\newcommand{\DuplicatingInterviewers}{13}
+\newcommand{\TopDuplicators}{45, 36, 55}
+\newcommand{\TopDuplicatorPairs}{21, 18, 10}
 \newcommand{\BlairGapFull}{$-0.018$}
 \newcommand{\BlairGapFullSE}{0.010}
 \newcommand{\BlairGapWithout}{$-0.008$}
 \newcommand{\BlairGapWithoutSE}{0.010}
-\newcommand{\BlairGapFullPoints}{2.2}
-\newcommand{\BlairGapWithoutPoints}{1.0}
 \newcommand{\BlairGapControlsFull}{$-0.023$}
 \newcommand{\BlairGapControlsFullSE}{0.009}
 \newcommand{\BlairGapControlsWithout}{$-0.013$}
 \newcommand{\BlairGapControlsWithoutSE}{0.009}
+\newcommand{\BlairMiddleFull}{$-0.001$}
+\newcommand{\BlairMiddleFullSE}{0.006}
+\newcommand{\BlairMiddleWithout}{$-0.013$}
+\newcommand{\BlairMiddleWithoutSE}{0.005}
+\newcommand{\BlairLowFull}{$-0.019$}
+\newcommand{\BlairLowFullSE}{0.008}
+\newcommand{\BlairLowWithout}{$-0.021$}
+\newcommand{\BlairLowWithoutSE}{0.008}
+\newcommand{\BlairDistrictGapFull}{$-0.016$}
+\newcommand{\BlairDistrictGapFullSE}{0.011}
+\newcommand{\BlairDistrictGapWithout}{$-0.006$}
+\newcommand{\BlairDistrictGapWithoutSE}{0.010}
+\newcommand{\BlairUrbanMiddleFull}{$0.019$}
+\newcommand{\BlairUrbanMiddleFullSE}{0.009}
+\newcommand{\BlairUrbanMiddleWithout}{$0.000$}
+\newcommand{\BlairUrbanMiddleWithoutSE}{0.009}
+\newcommand{\BlairUrbanLowFull}{$-0.042$}
+\newcommand{\BlairUrbanLowFullSE}{0.013}
+\newcommand{\BlairUrbanLowWithout}{$-0.040$}
+\newcommand{\BlairUrbanLowWithoutSE}{0.013}
+\newcommand{\BlairUrbanGapFull}{$-0.055$}
+\newcommand{\BlairUrbanGapFullSE}{0.020}
+\newcommand{\BlairUrbanGapWithout}{$-0.037$}
+\newcommand{\BlairUrbanGapWithoutSE}{0.019}
+\newcommand{\BlairViolentFull}{$-0.052$}
+\newcommand{\BlairViolentFullSE}{0.015}
+\newcommand{\BlairViolentWithout}{$-0.038$}
+\newcommand{\BlairViolentWithoutSE}{0.014}
+\newcommand{\BlairGapFullPoints}{2.2}
+\newcommand{\BlairGapWithoutPoints}{1.0}
+\newcommand{\BlairMiddleWithoutPoints}{1.7}
+\newcommand{\BlairLowWithoutPoints}{2.6}
 \newcommand{\BlairGapControlsFullMin}{$-0.020$}
 \newcommand{\BlairGapControlsFullMax}{$-0.023$}
-\newcommand{\BlairGapControlsWithoutMin}{$-0.011$}
-\newcommand{\BlairGapControlsWithoutMax}{$-0.014$}
 \newcommand{\BlairGapCutMin}{30\%}
 \newcommand{\BlairGapCutMax}{55\%}
-\newcommand{\BlairGapTWithoutMax}{1.5}
 \newcommand{\BlairGapTFirstFull}{1.7}
 \newcommand{\BlairGapTFirstWithout}{0.8}
 \newcommand{\BlairGapTControlsFullMin}{2.1}
@@ -130,35 +128,13 @@
 \newcommand{\BlairGapUnduplicated}{$-0.008$}
 \newcommand{\BlairGapUnduplicatedSE}{0.011}
 \newcommand{\BlairDuplicatedInterviewers}{16}
-\newcommand{\BlairMiddleFull}{$-0.001$}
-\newcommand{\BlairMiddleFullSE}{0.006}
-\newcommand{\BlairMiddleWithout}{$-0.013$}
-\newcommand{\BlairMiddleWithoutSE}{0.005}
-\newcommand{\BlairMiddleWithoutPoints}{1.7}
-\newcommand{\BlairLowFull}{$-0.019$}
-\newcommand{\BlairLowWithout}{$-0.021$}
-\newcommand{\BlairLowWithoutPoints}{2.6}
 \newcommand{\BlairCueFullMin}{0.9}
 \newcommand{\BlairCueFullMax}{1.9}
 \newcommand{\BlairCueWithoutMin}{1.4}
 \newcommand{\BlairCueWithoutMax}{3.2}
 \newcommand{\BlairCueWeakest}{sectarian tanzeems}
 \newcommand{\BlairCueStrongest}{Afghan Taliban}
-\newcommand{\BlairDistrictGapFull}{$-0.016$}
-\newcommand{\BlairDistrictGapWithout}{$-0.006$}
-\newcommand{\BlairUrbanMiddleFull}{$0.019$}
-\newcommand{\BlairUrbanMiddleFullSE}{0.009}
-\newcommand{\BlairUrbanMiddleWithout}{$0.000$}
-\newcommand{\BlairUrbanLowFull}{$-0.042$}
-\newcommand{\BlairUrbanLowWithout}{$-0.040$}
-\newcommand{\BlairUrbanGapFull}{$-0.055$}
-\newcommand{\BlairUrbanGapFullSE}{0.020}
-\newcommand{\BlairUrbanGapWithout}{$-0.037$}
-\newcommand{\BlairUrbanGapWithoutSE}{0.019}
 \newcommand{\BlairUrbanGapCut}{33\%}
-\newcommand{\BlairViolentFull}{$-0.052$}
-\newcommand{\BlairViolentWithout}{$-0.038$}
-\newcommand{\BlairViolentWithoutSE}{0.014}
 \newcommand{\BlairViolentCutMin}{22\%}
 \newcommand{\BlairViolentCutMax}{26\%}
 \newcommand{\BlairOtherCutMin}{22\%}
@@ -177,19 +153,27 @@
 \newcommand{\BlairThreeShareOfMiddle}{8\%}
 \newcommand{\BlairNFull}{5,067}
 \newcommand{\BlairNWithout}{4,759}
+\newcommand{\PrimaryShare}{38\%}
+\newcommand{\PrimaryInterval}{29\%--45\%}
+\newcommand{\FullPrimaryShare}{43\%}
+\newcommand{\AfghanShare}{27\%}
+\newcommand{\AfghanInterval}{4\%--41\%}
+\newcommand{\MaxRhat}{1.04}
+\newcommand{\MinESS}{1,389}
+\newcommand{\SmallSymmetricShare}{15\%}
+\newcommand{\ExtremeShare}{98\%}
+\newcommand{\CeilingShare}{41\%}
+\newcommand{\DiscreteOneShare}{57\%}
+\newcommand{\LowerBound}{0\%}
+\newcommand{\UpperBound}{59\%}
 \newcommand{\CorrelationsRising}{4}
 \newcommand{\CorrelationsExcludingZero}{1}
-\newcommand{\MidpointControl}{6.6\%}
-\newcommand{\MidpointEndorsed}{7.0\%}
 \newcommand{\MidpointChange}{$+0.5$ [$-1.1$, $+1.8$]}
 \newcommand{\BelowMidpointChange}{$+2.2$ [$+1.1$, $+3.4$]}
 \newcommand{\AboveMidpointChange}{$+0.5$ [$-0.7$, $+1.9$]}
 \newcommand{\LowerTailChange}{$+1.6$ [$+0.4$, $+2.8$]}
-\newcommand{\UpperChange}{$-2.4$ [$-5.3$, $+0.2$]}
 \newcommand{\OneSidedOpposeMin}{9\%}
 \newcommand{\OneSidedOpposeMax}{35\%}
-\newcommand{\OneSidedBelowMin}{$+0.8$}
-\newcommand{\OneSidedBelowMax}{$+1.0$}
 \newcommand{\OneSidedMidpointMin}{$+0.5$}
 \newcommand{\OneSidedMidpointMax}{$+0.8$}
 \newcommand{\OneSidedAboveMin}{$+0.3$}
@@ -198,9 +182,3 @@
 \newcommand{\TwoSidedMidpointMax}{$+0.6$}
 \newcommand{\WorldBelowMax}{$+1.5$}
 \newcommand{\TwoSidedTopFavour}{30\%}
-\newcommand{\OtherBlockMax}{2\%}
-\newcommand{\OtherBlockEndorsedMax}{15\%}
-\newcommand{\SuspectBlockMin}{58\%}
-\newcommand{\SuspectBlockMax}{94\%}
-\newcommand{\SuspectBlockEndorsedMin}{55\%}
-\newcommand{\SuspectBlockEndorsedMax}{65\%}

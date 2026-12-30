@@ -19,7 +19,7 @@ test_that("posterior summaries average probabilities before reporting uncertaint
 test_that("the clean specification drops the three interviewers and both specifications fit", {
   expect_false(any(model_sample(respondents, "clean")$interviewer %in% suspect_interviewers))
   expect_equal(nrow(model_sample(respondents, "full")), nrow(respondents))
-  for (spec in names(specifications)) {
+  for (spec in specifications) {
     fits <- fit_model(respondents[1:300, ], spec, iterations = 200L, burn = 100L, thin = 2L, cores = 1L)
     expect_length(fits, 3L)
     for (fit in fits) {

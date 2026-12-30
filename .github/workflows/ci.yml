@@ -20,7 +20,7 @@ jobs:
       - uses: r-lib/actions/setup-renv@v2
       - run: make lint test analysis
       - name: Generated text is current
-        run: git diff --exit-code tabs README.md essays
+        run: git diff --exit-code data tabs README.md essays
       - uses: xu-cheng/latex-action@v4
         with:
           root_file: endorsement.tex

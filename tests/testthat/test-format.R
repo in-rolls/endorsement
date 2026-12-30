@@ -12,7 +12,8 @@ test_that("each kind of quantity prints at its configured precision", {
 })
 
 test_that("only the formatter chooses decimal places", {
-  code <- unlist(lapply(file.path(root, "R", c("paper.R", "analysis.R")), readLines))
+  scripts <- list.files(file.path(root, "scripts"), "\\.R$", full.names = TRUE)
+  code <- unlist(lapply(c(scripts, file.path(root, "R", "analysis.R")), readLines))
   expect_false(any(grepl("%[+]?[.][0-9]f", code)))
   expect_false(any(grepl("\\bround\\([^)]*, [0-9]", code)))
 })

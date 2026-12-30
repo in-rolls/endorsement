@@ -14,6 +14,7 @@ ms/*.fls
 ms/*.xdv
 ms/*.synctex.gz
 data/endorse_fits_*.rds
+data/derived/
 
 # Exploratory model fits: draws and compiled models are large and reproducible
 exploration/reaction-models/runs/

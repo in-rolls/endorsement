@@ -5,17 +5,15 @@ all: paper
 restore:
 	$(RSCRIPT) -e 'renv::restore(prompt = FALSE)'
 
-prepare:
-	$(RSCRIPT) scripts/run.R prepare
+analysis:
+	$(RSCRIPT) scripts/99_run_all.R
 
 fit:
-	$(RSCRIPT) scripts/run.R fit
+	$(RSCRIPT) scripts/02_fit_model.R
+	$(MAKE) summarize
 
 summarize:
-	$(RSCRIPT) scripts/run.R summarize
-
-analysis:
-	$(RSCRIPT) scripts/run.R analysis
+	$(RSCRIPT) scripts/03_summarize_model.R
 
 manuscript:
 	cd ms && latexmk -xelatex -interaction=nonstopmode -halt-on-error endorsement.tex
@@ -54,4 +52,4 @@ ci-docker:
 	  -e RENV_PATHS_LIBRARY=/tmp/renv-library rocker/verse:4.6.0 \
 	  bash -c 'apt-get update && apt-get install -y poppler-utils && make restore check'
 
-.PHONY: all restore prepare fit summarize analysis manuscript paper format lint test check check-pdf ci-docker
+.PHONY: all restore analysis fit summarize manuscript paper format lint test check check-pdf ci-docker

@@ -294,7 +294,8 @@ interviewer_effects <- function(responses, minimum = 20L) {
   attr(effects, "test_without_suspects") <- test(tested & !effects$interviewer %in% suspect_interviewers)
   attr(effects, "permutation") <- heterogeneity_permutation(responses, effects$interviewer[tested], seed = 1L)
   attr(effects, "permutation_without_suspects") <- heterogeneity_permutation(
-    responses, effects$interviewer[tested & !effects$interviewer %in% suspect_interviewers], seed = 2L
+    responses, effects$interviewer[tested & !effects$interviewer %in% suspect_interviewers],
+    seed = 2L
   )
   attr(effects, "zero_variance") <- sum(effects$se == 0, na.rm = TRUE)
   effects
@@ -487,7 +488,7 @@ analyze_responses <- function(respondents, posteriors, questionnaire = read.csv(
     ))
   }
   samples <- list(
-    full = respondents, clean = respondents[!respondents$interviewer %in% suspect_interviewers, ],
+    full = respondents, clean = without_suspects(respondents),
     unflagged = respondents[!respondents$interviewer %in% flagged, ],
     unduplicated = respondents[!respondents$interviewer %in% c(suspect_interviewers, duplicated), ]
   )

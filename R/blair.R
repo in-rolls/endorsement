@@ -190,7 +190,8 @@ blair_quantity <- function(sample, quantity) {
 
 blair_estimates <- function(sample, quantities = blair_quantities()) {
   rows <- lapply(quantities, function(quantity) {
-    cbind(data.frame(table = quantity$table, column = quantity$column, label = quantity$label),
+    cbind(
+      data.frame(table = quantity$table, column = quantity$column, label = quantity$label),
       t(blair_quantity(sample, quantity))
     )
   })
@@ -203,10 +204,11 @@ blair_estimates <- function(sample, quantities = blair_quantities()) {
 blair_reanalysis <- function(sample, draws = 1000L, seed = 1L, exclusions = list()) {
   quantities <- blair_quantities()
   full <- blair_estimates(sample, quantities)
-  without <- blair_estimates(sample[!sample$interviewer %in% suspect_interviewers, ], quantities)
+  without <- blair_estimates(without_suspects(sample), quantities)
   stopifnot(identical(full$label, without$label))
   results <- data.frame(
-    full[c("table", "column", "label")], estimate = full$estimate, se = full$se, n = full$n,
+    full[c("table", "column", "label")],
+    estimate = full$estimate, se = full$se, n = full$n,
     estimate_without = without$estimate, se_without = without$se, n_without = without$n
   )
   gaps <- grepl("^Gap", results$label)
@@ -234,7 +236,8 @@ blair_reanalysis <- function(sample, draws = 1000L, seed = 1L, exclusions = list
   gap <- quantities[[central[1]]]
   others <- do.call(rbind, lapply(names(exclusions), function(name) {
     kept <- sample[!sample$interviewer %in% exclusions[[name]], ]
-    cbind(data.frame(exclusion = name, interviewers = length(intersect(exclusions[[name]], interviewers))),
+    cbind(
+      data.frame(exclusion = name, interviewers = length(intersect(exclusions[[name]], interviewers))),
       t(blair_quantity(kept, gap))
     )
   }))

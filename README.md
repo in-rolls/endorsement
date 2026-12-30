@@ -32,37 +32,38 @@ make check
 
 `make paper` regenerates the tables, the manuscript's numbers, the results block above, and the essay, then compiles `ms/endorsement.pdf`. `make check` runs lint and tests, confirms that generated text is current, builds the PDF, and checks its references. `make format` applies styler. `make ci-docker` runs the same checks in a standard Rocker image.
 
-The essay's measurement-model estimates come from committed posterior summaries, so rebuilding the paper does not rerun MCMC. `make fit` refits both samples; `Rscript scripts/run.R fit full` (or `clean`, which excludes interviewers 7, 37, and 71) refits one. A fit runs three dispersed chains in parallel for 200,000 iterations, discards 20,000, thins by 40, and takes about 20 minutes; optional iteration settings follow the sample name as three integers. Draws go to the ignored `data/endorse_fits_<spec>.rds`, summaries to the committed `data/endorse_<spec>.csv`. `make summarize` rebuilds summaries from saved draws without fitting.
+The essay's measurement-model estimates come from committed posterior summaries, so rebuilding the paper does not rerun MCMC. `make fit` refits both samples and summarizes the draws; `Rscript scripts/02_fit_model.R full` (or `clean`, which excludes interviewers 7, 37, and 71) refits one. A fit runs three dispersed chains in parallel for 200,000 iterations, discards 20,000, thins by 40, and takes about 20 minutes; optional iteration settings follow the sample name as three integers. Draws go to the ignored `data/endorse_fits_<spec>.rds`, summaries to the committed `data/endorse_<spec>.csv`. `make summarize` rebuilds summaries from saved draws without fitting.
 
 ## Data
 
-`data/pakistan_endorsement.csv` is built from Blair et al.'s replication file, `data/dataverse/fms09-data-weighted-20june.dta`, which records each respondent's interviewer and district. `make prepare` regenerates it: it keeps respondents with one substantive answer to each policy and a recorded interviewer, and reverses the survey's scale so that 5 is the most support. The [endorse](https://CRAN.R-project.org/package=endorse) package's `pakistan` dataset is the same data without interviewer identifiers; a test checks that its respondents are in this file or lack a recorded interviewer.
+`data/pakistan_endorsement.csv` is built from Blair et al.'s replication file, `data/dataverse/fms09-data-weighted-20june.dta`, which records each respondent's interviewer and district. `scripts/01_prepare_data.R` builds it: it keeps respondents with one substantive answer to each policy and a recorded interviewer, and reverses the survey's scale so that 5 is the most support. The [endorse](https://CRAN.R-project.org/package=endorse) package's `pakistan` dataset is the same data without interviewer identifiers; a test checks that its respondents are in this file or lack a recorded interviewer.
 
 Endorser codes, confirmed against Blair et al.'s Table 1: a = control, b = Kashmiri tanzeems, c = Afghan Taliban, d = al-Qa'ida, e = sectarian tanzeems. `data/dataverse/` preserves the original replication materials, including their Stata code and third-party R code.
 
 ## Repository Layout
 
 ```text
-R/
-  data.R       Input validation, factor coding, and response reshaping
-  analysis.R   Interviewer screen, effects, within-respondent patterns, simulated worlds, and bounds
-  blair.R      Blair et al.'s Tables 1-5 rebuilt from their Stata code, with and without the three interviewers
-  model.R      Three-chain measurement-model fitting and posterior summaries
-  paper.R      Tables, figures, numerical macros, the README results, and the essay
-scripts/run.R  Single entry point: prepare, fit, summarize, analysis
-tests/         testthat checks for data coding, estimands, bounds, model summaries, and the Blair reproduction
-data/          Committed inputs and posterior summaries; local draws are ignored
-ms/            LaTeX source, bibliography, and compiled paper
-essays/        The essay and the template it is generated from
-tabs/          Generated tables (LaTeX and Markdown) and numerical macros
-figs/          Generated figures
-exploration/   Model attempts that did not produce a reportable estimate
-DESCRIPTION    Direct R dependencies
-renv.lock      Pinned R package versions
-Makefile       Build order and checks
+scripts/                 Numbered steps, run in order by 99_run_all.R
+  01_prepare_data.R      Blair et al.'s replication file to the analysis files
+  02_fit_model.R         Measurement-model draws (slow; run separately)
+  03_summarize_model.R   Draws to the committed posterior summaries
+  04_estimate.R          Every estimate, saved to data/derived/analysis.rds
+  05_figures.R           figs/
+  06_tables.R            tabs/, in LaTeX and Markdown
+  07_text.R              Numerical macros, the README results, and the essay
+R/                       Functions the steps share
+  setup.R                Loads the files below
+  data.R                 Survey codes, input validation, and response reshaping
+  analysis.R             Interviewer screen, effects, within-respondent patterns, simulations, and bounds
+  blair.R                Blair et al.'s Tables 1-5 rebuilt from their Stata code, with and without the three
+  model.R                Measurement-model fitting and posterior summaries
+  format.R               Number formatting and table writing
+tests/                   Checks of data coding, estimands, bounds, model summaries, and the Blair reproduction
+data/                    Committed inputs and posterior summaries; draws and derived files are ignored
+ms/                      LaTeX source, bibliography, and compiled paper
+essays/                  The essay and the template it is generated from
+exploration/             Model attempts that did not produce a reportable estimate
 ```
-
-Calculations live in `R/analysis.R` and `R/blair.R`; `R/paper.R` formats their results. There is one writer for each output.
 
 ## Citation
 
