@@ -427,24 +427,28 @@ village_matches <- function(questionnaire) {
   }))
   answered <- !is.na(as.matrix(questionnaire[items])) * 1
   best <- rep(NA_real_, nrow(questionnaire))
-  duplicates <- data.frame(interviewer = integer(), pairs = integer())
+  exact_pairs <- 0L
+  same_interviewer <- integer()
   for (rows in split(seq_len(nrow(questionnaire)), questionnaire$point)) {
     agree <- tcrossprod(indicators[rows, , drop = FALSE])
     both <- tcrossprod(answered[rows, , drop = FALSE])
     share <- ifelse(both >= 0.5 * length(items), agree / pmax(both, 1), NA)
     diag(share) <- NA
     if (length(rows) > 1) best[rows] <- suppressWarnings(apply(share, 1, max, na.rm = TRUE))
-    exact <- sum(share[upper.tri(share)] >= 1, na.rm = TRUE)
-    if (exact > 0) {
-      duplicates <- rbind(duplicates, data.frame(interviewer = questionnaire$interviewer[rows[1]], pairs = exact))
-    }
+    # A sampling point can include interviews by more than one interviewer.
+    exact <- which(upper.tri(share) & share == 1, arr.ind = TRUE)
+    exact_pairs <- exact_pairs + nrow(exact)
+    first <- questionnaire$interviewer[rows[exact[, 1]]]
+    second <- questionnaire$interviewer[rows[exact[, 2]]]
+    same_interviewer <- c(same_interviewer, first[first == second])
   }
   best[!is.finite(best)] <- NA
   list(
     items = length(items), best = best, median = stats::median(best, na.rm = TRUE),
     at_85 = mean(best >= 0.85, na.rm = TRUE), at_90 = mean(best >= 0.90, na.rm = TRUE),
     twins = mean(best >= 1, na.rm = TRUE),
-    duplicates = stats::aggregate(pairs ~ interviewer, duplicates, sum)
+    exact_pairs = exact_pairs,
+    duplicates = data.frame(interviewer = sort(unique(same_interviewer)), pairs = as.integer(table(same_interviewer)))
   )
 }
 
